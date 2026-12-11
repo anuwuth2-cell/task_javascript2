@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ระบบคำนวณค่าเข้าชมสถานที่ท่องเที่ยว</title>
+    <style>
+        body {
+            font-family: "Sarabun", "Tahoma", sans-serif;
+            background: #e8f5e9;
+            display: flex;
+            justify-content: center;
+            padding: 40px 16px;
+            margin: 0;
+        }
+        .card {
+            background: #ffffff;
+            width: 100%;
+            max-width: 420px;
+            padding: 28px;
+            border-radius: 16px;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+        }
+        h2 {
+            text-align: center;
+            color: #2e7d32;
+            margin-top: 0;
+        }
+        label {
+            display: block;
+            margin: 16px 0 6px;
+            font-weight: bold;
+        }
+        input {
+            width: 100%;
+            padding: 10px;
+            font-size: 16px;
+            border: 1px solid #bdbdbd;
+            border-radius: 8px;
+            box-sizing: border-box;
+        }
+        input:focus {
+            outline: none;
+            border-color: #2e7d32;
+        }
+        button {
+            width: 100%;
+            margin-top: 22px;
+            padding: 12px;
+            font-size: 17px;
+            color: #ffffff;
+            background: #2e7d32;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #1b5e20;
+        }
+        #summaryResult {
+            margin-top: 22px;
+            font-size: 20px;
+            font-weight: bold;
+            color: #1b5e20;
+            text-align: center;
+        }
+        #alertMessage {
+            text-align: center;
+            color: #1565c0;
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h2>ระบบคำนวณค่าเข้าชมสถานที่ท่องเที่ยวและตรวจสอบสิทธิ์</h2>
+
+        <label for="visitorAge">อายุผู้เข้าชม (ปี)</label>
+        <input type="number" id="visitorAge" placeholder="เช่น 16" min="0">
+
+        <label for="ticketQty">จำนวนบัตรที่ต้องการจอง (ใบ)</label>
+        <input type="number" id="ticketQty" placeholder="เช่น 3" min="0">
+
+        <button id="btnCalculate">คำนวณค่าบริการ</button>
+
+        <p id="summaryResult"></p>
+        <p id="alertMessage"></p>
+    </div>
+
+    <script>
+        // ฟังก์ชันคำนวณยอดเงินรวม
+        function calculatePrice(qty, pricePerTicket) {
+            return qty * pricePerTicket;
+        }
+
+        // เข้าถึง Element ด้วย getElementById()
+        const btnCalculate = document.getElementById("btnCalculate");
+        const ageInput = document.getElementById("visitorAge");
+        const qtyInput = document.getElementById("ticketQty");
+        const summaryResult = document.getElementById("summaryResult");
+        const alertMessage = document.getElementById("alertMessage");
+
+        // ผูกเหตุการณ์คลิกปุ่ม
+        btnCalculate.addEventListener("click", function () {
+            // ดึงค่าจากช่องกรอกข้อมูล
+            let age = Number(ageInput.value);
+            let qty = Number(qtyInput.value);
+
+            // ล้างข้อความเก่า
+            summaryResult.innerText = "";
+            alertMessage.innerText = "";
+
+            // ตรวจสอบจำนวนบัตร
+            if (qty <= 0) {
+                alert("กรุณาระบุจำนวนบัตรอย่างน้อย 1 ใบ");
+                return;
+            }
+
+            // กำหนดราคาบัตรตามอายุ
+            let pricePerTicket;
+            if (age < 18) {
+                pricePerTicket = 50;
+                alertMessage.innerText = "ได้รับสิทธิ์ส่วนลดราคาเด็ก/นักเรียน (ใบละ 50 บาท)";
+            } else {
+                pricePerTicket = 100;
+                alertMessage.innerText = "สามารถซื้อบัตรราคาผู้ใหญ่ได้ (ใบละ 100 บาท)";
+            }
+
+            // เรียกใช้ฟังก์ชันคำนวณ แล้วแสดงผล
+            let total = calculatePrice(qty, pricePerTicket);
+            summaryResult.innerText = "ยอดชำระทั้งหมด: " + total + " บาท";
+        });
+    </script>
+</body>
+</html>
